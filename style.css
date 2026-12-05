@@ -1,0 +1,200 @@
+/* ================= БАЗА ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+}
+
+body {
+  background: #2b0a3d;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(150, 60, 220, 0.45), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(110, 40, 190, 0.5), transparent 55%),
+    linear-gradient(160deg, #2b0a3d 0%, #1a0526 100%);
+  background-attachment: fixed;
+  color: #f2e9ff;
+  min-height: 100vh;
+  padding: 30px 18px 60px;
+}
+
+/* ================= ЗАГОЛОВОК ================= */
+header {
+  text-align: center;
+  padding: 40px 15px 30px;
+}
+
+.welcome {
+  display: inline-block;
+  font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 18px 34px;
+  border-radius: 20px;
+  color: #e7d6ff;
+  background: linear-gradient(135deg, rgba(140, 60, 210, 0.45), rgba(90, 25, 150, 0.55));
+  border: 2px solid rgba(180, 120, 255, 0.55);
+  text-shadow: 0 0 12px rgba(180, 130, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.45s ease;
+  user-select: none;
+}
+
+/* Свечение синим цветом при наведении */
+.welcome:hover {
+  color: #ffffff;
+  border-color: #3fa9ff;
+  background: linear-gradient(135deg, rgba(60, 130, 255, 0.45), rgba(120, 60, 220, 0.6));
+  text-shadow:
+    0 0 8px #4db8ff,
+    0 0 20px #3fa9ff,
+    0 0 40px #1e7fff,
+    0 0 70px #0a5cff;
+  box-shadow:
+    0 0 20px rgba(63, 169, 255, 0.85),
+    0 0 60px rgba(30, 127, 255, 0.65),
+    inset 0 0 25px rgba(80, 180, 255, 0.4);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.subtitle {
+  margin-top: 18px;
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  color: #c9aee8;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ================= ОКНА ================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+  align-items: start;
+}
+
+.window {
+  background: linear-gradient(160deg, rgba(72, 24, 110, 0.92), rgba(45, 12, 72, 0.95));
+  border: 2px solid rgba(160, 100, 235, 0.45);
+  border-radius: 22px;
+  padding: 28px 24px 30px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(140, 70, 220, 0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.window::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #a855f7, #6d28d9, #3fa9ff);
+}
+
+.window:hover {
+  transform: translateY(-6px);
+  border-color: rgba(110, 175, 255, 0.85);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(63, 169, 255, 0.35),
+    inset 0 0 45px rgba(120, 60, 220, 0.2);
+}
+
+.window h2 {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(190, 140, 255, 0.4);
+  color: #dcc2ff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.window h2 .icon {
+  font-size: 1.5rem;
+}
+
+/* ================= СПИСКИ ================= */
+ul {
+  list-style: none;
+}
+
+ul li {
+  padding: 10px 12px 10px 30px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  position: relative;
+  line-height: 1.5;
+  font-size: 0.97rem;
+  color: #e9dcff;
+  background: rgba(140, 80, 220, 0.13);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+ul li::before {
+  content: "▹";
+  position: absolute;
+  left: 11px;
+  color: #b07cff;
+  font-weight: bold;
+}
+
+ul li:hover {
+  background: rgba(90, 150, 255, 0.22);
+  transform: translateX(5px);
+}
+
+ul li strong {
+  color: #ffffff;
+}
+
+.teacher-subject {
+  display: block;
+  font-size: 0.83rem;
+  color: #b9a0d8;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ================= БЕЙДЖИ КУРСОВ ================= */
+.courses {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(150, 70, 240, 0.25), rgba(90, 40, 160, 0.35));
+  border: 1px solid rgba(170, 110, 250, 0.4);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.35s ease;
+}
+
+.course:hover {
+  background: linear-gradient(120deg, rgba(70, 140, 255, 0.35), rgba(130, 60, 230, 0.45));
+  border-color: #5bb6ff;
+  box-shadow: 0 0 18px rgba(63, 169, 255, 0.5);
+  transform: translateX(6px);
+}
+
+/* ================= ПОДВАЛ ================= */
+footer {
+  text-align: center;
+  margin-top: 55px;
+  color: #a68cc4;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width: 700px) {
+  .container { grid-template-columns: 1fr; }
+  .welcome { padding: 14px 20px; }
+}
